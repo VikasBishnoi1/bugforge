@@ -1,5 +1,15 @@
-import 'dotenv/config';
+import path from 'path';
+import { config } from 'dotenv';
 import { z } from 'zod';
+
+const envFiles = [
+  path.resolve(process.cwd(), '.env'),
+  path.resolve(process.cwd(), '..', '.env'),
+  path.resolve(process.cwd(), '..', '..', '.env'),
+];
+for (const envFile of envFiles) {
+  config({ path: envFile, override: false });
+}
 
 const schema = z.object({
   MONGO_URI: z.string().min(1),

@@ -7,12 +7,24 @@ services:
   api:
     build: ./apps/api
     env_file: .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/bugforge
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      ACCESS_TOKEN_TTL: ${ACCESS_TOKEN_TTL}
+      REFRESH_TOKEN_TTL: ${REFRESH_TOKEN_TTL}
+      API_PORT: ${API_PORT}
+    ports:
+      - '4000:4000'
     depends_on:
       - mongo
   web:
     build: ./apps/web
+    env_file: .env
     environment:
       NEXT_PUBLIC_API_URL: /api/v1
+    ports:
+      - '3000:3000'
     depends_on:
       - api
   nginx:

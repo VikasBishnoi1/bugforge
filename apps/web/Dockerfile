@@ -1,5 +1,6 @@
 FROM node:22-alpine AS build
 WORKDIR /app
+ENV NEXT_PUBLIC_API_URL=/api/v1
 COPY package*.json ./
 RUN npm install
 COPY . .
@@ -9,6 +10,6 @@ WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
-ENV NEXT_PUBLIC_API_URL=http://api:4000/api/v1
+ENV NEXT_PUBLIC_API_URL=/api/v1
 EXPOSE 3000
 CMD ["node", "server.js"]
